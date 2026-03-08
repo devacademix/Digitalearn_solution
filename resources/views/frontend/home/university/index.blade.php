@@ -21,6 +21,8 @@
         @include('frontend.home.university.sections.category-area')
         <!-- categories-area-end -->
     @endif
+
+    @include('frontend.home.shared.subscription-area')
     @if ($sectionSetting?->about_section)
         <!-- about-area -->
         @include('frontend.home.university.sections.about-area')
@@ -65,4 +67,5 @@
         @include('frontend.home.university.sections.newsletter-area')
         <!-- newsletter-area-end -->
     @endif
+
 @endsection

@@ -39,7 +39,7 @@
                 @endif
             @endif
 
-            @if(checkAdminHasPermission('order.management') || checkAdminHasPermission('coupon.management') || checkAdminHasPermission('withdraw.management'))
+            @if(checkAdminHasPermission('order.management') || checkAdminHasPermission('coupon.management') || checkAdminHasPermission('withdraw.management') || checkAdminHasPermission('subscription.management'))
                 <li class="menu-header">{{ __('Manage Orders') }}</li>
 
                 @if (Module::isEnabled('Order') && checkAdminHasPermission('order.management'))
@@ -52,6 +52,10 @@
 
                 @if (Module::isEnabled('PaymentWithdraw') && checkAdminHasPermission('withdraw.management'))
                     @include('paymentwithdraw::admin.sidebar')
+                @endif
+
+                @if (Module::isEnabled('Subscription') && checkAdminHasPermission('subscription.management'))
+                    @include('subscription::sidebar')
                 @endif
             @endif
 

@@ -28,11 +28,17 @@ trait MailSenderTrait
                 $email_setting = (object) $setting;
             }
 
+            $mailPort = is_numeric($email_setting->mail_port ?? null) ? (int) $email_setting->mail_port : 587;
+            $mailEncryption = ($email_setting->mail_encryption ?? null);
+            if ($mailEncryption === 'null' || $mailEncryption === '') {
+                $mailEncryption = null;
+            }
+
             $mailConfig = [
                 'transport' => 'smtp',
                 'host' => $email_setting->mail_host,
-                'port' => $email_setting->mail_port,
-                'encryption' => $email_setting->mail_encryption,
+                'port' => $mailPort,
+                'encryption' => $mailEncryption,
                 'username' => $email_setting->mail_username,
                 'password' => $email_setting->mail_password,
                 'timeout' => null,

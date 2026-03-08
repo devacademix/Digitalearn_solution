@@ -293,6 +293,13 @@ trait PermissionsTrait
             'social.link.management',
         ],
     ];
+
+    public static array $subscriptionPermission = [
+        'group_name' => 'subscription management',
+        'permissions' => [
+            'subscription.management',
+        ],
+    ];
     public static array $addonsPermissions = [
         'group_name' => 'Addons',
         'permissions' => [

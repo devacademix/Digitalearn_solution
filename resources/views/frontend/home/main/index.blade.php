@@ -17,6 +17,8 @@
         <!-- categories-area-end -->
     @endif
 
+    @include('frontend.home.shared.subscription-area')
+
     @if ($sectionSetting?->brands_section)
         <!-- brand-area -->
         @include('frontend.home.main.sections.brand-area')
@@ -75,4 +77,5 @@
         @include('frontend.home.main.sections.blog-area')
         <!-- blog-area-end -->
     @endif
+
 @endsection

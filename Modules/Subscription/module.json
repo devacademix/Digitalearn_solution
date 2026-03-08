@@ -1,0 +1,11 @@
+{
+    "name": "Subscription",
+    "alias": "subscription",
+    "description": "Subscription plan and feature management",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Subscription\\app\\Providers\\SubscriptionServiceProvider"
+    ],
+    "files": []
+}

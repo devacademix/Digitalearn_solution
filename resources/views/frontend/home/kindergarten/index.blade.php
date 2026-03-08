@@ -42,6 +42,8 @@
         <!-- categories-area-end -->
     @endif
 
+    @include('frontend.home.shared.subscription-area')
+
     @if ($sectionSetting?->featured_instructor_section)
         <!-- instructor-area -->
         @include('frontend.home.kindergarten.sections.instructor-area')
@@ -64,4 +66,5 @@
         @include('frontend.home.kindergarten.sections.newsletter-area')
         <!-- newsletter-area-end -->
     @endif
+
 @endsection

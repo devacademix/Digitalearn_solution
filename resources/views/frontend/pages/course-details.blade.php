@@ -570,7 +570,13 @@
                         </div>
                         <div class="courses__details-enroll">
                             <div class="tg-button-wrap">
-                                @if (in_array($course->id, session('enrollments') ?? []))
+                                @if (Auth::check() && hasActiveSubscription(userAuth()))
+                                    <a href="{{ route('student.learning.index', $course->slug) }}"
+                                        class="btn btn-two arrow-btn already-enrolled-btn">
+                                        <span class="text">{{ __('Start Learning') }}</span>
+                                        <i class="flaticon-arrow-right"></i>
+                                    </a>
+                                @elseif (in_array($course->id, session('enrollments') ?? []))
                                     <a href="{{ route('student.enrolled-courses') }}"
                                         class="btn btn-two arrow-btn already-enrolled-btn" data-id="">
                                         <span class="text">{{ __('Enrolled') }}</span>

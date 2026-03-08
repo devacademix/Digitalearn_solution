@@ -32,7 +32,7 @@ class EmailSettingController extends Controller
             'mail_sender_email' => 'required',
             'mail_username' => 'required',
             'mail_password' => 'required',
-            'mail_port' => 'required',
+            'mail_port' => 'required|integer|between:1,65535',
             'mail_encryption' => 'required',
         ], [
             'mail_sender_name.required' => __('Sender name is required'),
@@ -41,6 +41,8 @@ class EmailSettingController extends Controller
             'mail_username.required' => __('Smtp username is required'),
             'mail_password.unique' => __('Smtp password is required'),
             'mail_port.required' => __('Mail port is required'),
+            'mail_port.integer' => __('Mail port must be a valid number'),
+            'mail_port.between' => __('Mail port must be between 1 and 65535'),
             'mail_encryption.required' => __('Mail encryption is required'),
             'contact_message_receiver_mail.required' => __('Recipient is required'),
         ]);

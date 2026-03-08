@@ -25,6 +25,7 @@ use Modules\Language\app\Models\Language;
 use Modules\Location\app\Models\Country;
 use Modules\MercadoPagoPG\app\Models\MercadoPagoPG;
 use Modules\Order\app\Models\Enrollment;
+use Modules\Subscription\app\Models\UserSubscription;
 use Nwidart\Modules\Facades\Module;
 use Spatie\LaravelImageOptimizer\Facades\ImageOptimizer;
 
@@ -748,6 +749,8 @@ if (!function_exists('adminSearchRouteList')) {
             (object) ['name' => __('Page Builder'), 'route' => route('admin.page-builder.index'), 'permission' => 'page.management'],
             (object) ['name' => __('Social Links'), 'route' => route('admin.social-link.index'), 'permission' => 'social.link.management'],
             (object) ['name' => __('FAQS'), 'route' => route('admin.faq.index'), 'permission' => 'faq.view'],
+            (object) ['name' => __('Subscription Plans'), 'route' => route('admin.subscription-plans.index'), 'permission' => 'subscription.management'],
+            (object) ['name' => __('Subscription Features'), 'route' => route('admin.subscription-features.index'), 'permission' => 'subscription.management'],
             (object) ['name' => __('Subscriber List'), 'route' => route('admin.subscriber-list'), 'permission' => 'newsletter.view'],
             (object) ['name' => __('Subscriber Send bulk mail'), 'route' => route('admin.send-mail-to-newsletter'), 'permission' => 'newsletter.view'],
             (object) ['name' => __('Testimonial'), 'route' => route('admin.testimonial.index'), 'permission' => 'testimonial.view'],
@@ -960,7 +963,21 @@ if (!function_exists('isOwnCourse')) {
 }
 if (!function_exists('hasCourseInPurchased')) {
     function hasCourseInPurchased($user, $course) {
-        return $user->enrollments()->where('course_id', $course->id)->exists();
+        return $user->enrollments()->where('course_id', $course->id)->exists() || hasActiveSubscription($user);
+    }
+}
+if (!function_exists('hasActiveSubscription')) {
+    function hasActiveSubscription($user): bool {
+        if (!$user) {
+            return false;
+        }
+
+        return UserSubscription::where('user_id', $user->id)
+            ->whereIn('status', ['active', 'trialing'])
+            ->where(function ($query) {
+                $query->whereNull('ends_at')->orWhere('ends_at', '>=', now());
+            })
+            ->exists();
     }
 }
 if (!function_exists('hasCourseInCart')) {

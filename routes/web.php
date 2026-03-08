@@ -73,6 +73,14 @@ Route::group(['middleware' => 'maintenance.mode'], function () {
     /** Contact page routes */
     Route::get('contact', [ContactController::class, 'index'])->name('contact.index');
     Route::post('contact/send-mail', [ContactController::class, 'sendMail'])->name('contact.send-mail');
+    Route::get('training_sessions', [HomePageController::class, 'trainingSessions'])->name('training-sessions');
+    Route::get('resume_review', [HomePageController::class, 'resumeReview'])->name('resume-review');
+    Route::get('linkedin_optimization', [HomePageController::class, 'linkedinOptimization'])->name('linkedin-optimization');
+    Route::get('job_application_support', [HomePageController::class, 'jobApplicationSupport'])->name('job-application-support');
+    Route::get('community_access', [HomePageController::class, 'communityAccess'])->name('community-access');
+    Route::get('mock_interviews', [HomePageController::class, 'mockInterviews'])->name('mock-interviews');
+    Route::get('personalized_career_mentor', [HomePageController::class, 'personalizedCareerMentor'])->name('personalized-career-mentor');
+    Route::get('priority_support', [HomePageController::class, 'prioritySupport'])->name('priority-support');
 
     /** Custom pages */
     Route::get('page/{slug}', [HomePageController::class, 'customPage'])->name('custom-page');

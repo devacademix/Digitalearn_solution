@@ -19,6 +19,7 @@ use Modules\PageBuilder\database\seeders\PageBuilderDatabaseSeeder;
 use Modules\BasicPayment\database\seeders\BasicPaymentDatabaseSeeder;
 use Modules\Frontend\database\seeders\FeaturedInstructorSectionSeeder;
 use Modules\InstructorRequest\database\seeders\InstructorRequestSeeder;
+use Modules\Subscription\database\seeders\SubscriptionDatabaseSeeder;
 use Modules\CertificateBuilder\database\seeders\CertificateBuilderSeeder;
 use Modules\CertificateBuilder\database\seeders\CertificateBuilderItemSeeder;
 
@@ -48,7 +49,8 @@ class DatabaseSeeder extends Seeder
             FeaturedInstructorSectionSeeder::class,
             MenubuilderSeeder::class,
             InstructorRequestSeeder::class,
-            BadgeSeeder::class
+            BadgeSeeder::class,
+            SubscriptionDatabaseSeeder::class
         ]);
     }
 }
