@@ -245,7 +245,7 @@ class InstallerController extends Controller
                 'email'           => 'required',
                 'smtp_username'   => 'required',
                 'smtp_password'   => 'required',
-                'mail_port'       => 'required',
+                'mail_port'       => 'required|integer|between:1,65535',
                 'mail_encryption' => 'required',
                 'mail_sender_name' => 'required',
             ];
@@ -255,6 +255,8 @@ class InstallerController extends Controller
                 'smtp_username.required'   => 'Smtp username is required',
                 'smtp_password.unique'     => 'Smtp password is required',
                 'mail_port.required'       => 'Mail port is required',
+                'mail_port.integer'        => 'Mail port must be a valid number',
+                'mail_port.between'        => 'Mail port must be between 1 and 65535',
                 'mail_encryption.required' => 'Mail encryption is required',
                 'mail_sender_name.required' => 'Mail Sender Name is required',
             ];

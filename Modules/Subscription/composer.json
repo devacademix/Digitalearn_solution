@@ -1,0 +1,29 @@
+{
+    "name": "nwidart/subscription",
+    "description": "Subscription module",
+    "authors": [
+        {
+            "name": "Digitalearn",
+            "email": "support@digitalearn.info"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Subscription\\": "",
+            "Modules\\Subscription\\App\\": "app/",
+            "Modules\\Subscription\\Database\\Factories\\": "database/factories/",
+            "Modules\\Subscription\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Subscription\\Tests\\": "tests/"
+        }
+    }
+}

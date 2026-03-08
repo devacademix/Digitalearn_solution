@@ -80,6 +80,12 @@
             $(listSelector).removeClass("d-none");
         });
 
+        $(document).on("click", "[data-toggle='search']", function (e) {
+            e.preventDefault();
+            $(inputSelector).trigger("focus");
+            $(listSelector).removeClass("d-none");
+        });
+
         $(document).on("click", function (e) {
             if (
                 !$(e.target).closest(inputSelector).length &&

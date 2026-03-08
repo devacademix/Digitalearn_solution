@@ -215,13 +215,13 @@ class DashboardController extends Controller {
         $user = auth()->user();
         $user_id = $user->id;
 
-        $enroll = $user->enrollments()->select('id','course_id')->where('has_access', 1)->whereHas('course', fn($q) => $q->where('slug', $slug))->first();
-        
-        if (!$enroll) {
+        $course = Course::select('id')->where('slug', $slug)->first();
+
+        if (!$course || !self::checkEnrollments($user, $slug)) {
             return response()->json(['status' => 'error', 'message' => 'Not Found!'], 404);
         }
 
-        $course_id = $enroll->course_id;
+        $course_id = $course->id;
 
         $totalItems = CourseChapterItem::whereHas('chapter', function ($q) use ($course_id) {
             $q->where('course_id', $course_id);
@@ -371,8 +371,8 @@ class DashboardController extends Controller {
     }
     public function create_lesson_questions(Request $request, string $course_slug, int $lesson_id): JsonResponse {
         $user = auth()->user();
-        $course = Course::select('id')->whereSlug($course_slug)->whereHas('enrollments', fn($q) => $q->where(['user_id' => $user->id, 'has_access' => 1]))->whereHas('lessons', fn($q) => $q->where('id', $lesson_id))->first();
-        if (!$course) {
+        $course = Course::select('id')->whereSlug($course_slug)->whereHas('lessons', fn($q) => $q->where('id', $lesson_id))->first();
+        if (!$course || !self::checkEnrollments($user, $course_slug)) {
             return response()->json(['status' => 'error', 'message' => 'Not Found!'], 404);
         }
 
@@ -731,7 +731,12 @@ class DashboardController extends Controller {
      * @return bool True if enrolled with access, false otherwise.
      */
     private function checkEnrollments($user, $course_slug) {
-        return $user->enrollments()->where('has_access', 1)->whereHas('course', fn($q) => $q->where('slug', $course_slug))->exists();
+        $isEnrolled = $user->enrollments()->where('has_access', 1)->whereHas('course', fn($q) => $q->where('slug', $course_slug))->exists();
+        if ($isEnrolled) {
+            return true;
+        }
+
+        return hasActiveSubscription($user);
     }
     /**
      * Update course progress.

@@ -3,6 +3,20 @@
     $footer_menu_one = menu_get_by_slug('footer-col-one');
     $footer_menu_two = menu_get_by_slug('footer-col-two-1PiTN');
     $footer_menu_three = menu_get_by_slug('footer-col-three');
+    $careerServiceLinks = [
+        ['label' => __('Training Sessions'), 'route' => 'training-sessions'],
+        ['label' => __('Resume Review'), 'route' => 'resume-review'],
+        ['label' => __('LinkedIn Optimization'), 'route' => 'linkedin-optimization'],
+        ['label' => __('Job Application Support'), 'route' => 'job-application-support'],
+        ['label' => __('Community Access'), 'route' => 'community-access'],
+        ['label' => __('Mock Interviews'), 'route' => 'mock-interviews'],
+        ['label' => __('Personalized Career Mentor'), 'route' => 'personalized-career-mentor'],
+        ['label' => __('Priority Support'), 'route' => 'priority-support'],
+    ];
+
+    if (\Illuminate\Support\Facades\Route::has('subscription.pricing')) {
+        array_unshift($careerServiceLinks, ['label' => __('Subscription Plans'), 'route' => 'subscription.pricing']);
+    }
 @endphp
 
 <footer
@@ -25,7 +39,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                <div class="col-xl-2 col-lg-4 col-md-6 col-sm-6">
                     @if(count($footer_menu_one->menuItems) > 0)
                     <div class="footer__widget">
                         <h4 class="footer__widget-title">{{ __('Useful Links') }}</h4>
@@ -39,7 +53,7 @@
                     </div>
                     @endif
                 </div>
-                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                <div class="col-xl-2 col-lg-4 col-md-6 col-sm-6">
                     @if(count($footer_menu_two->menuItems) > 0)
                     <div class="footer__widget">
                         <h4 class="footer__widget-title">{{ __('Our Company') }}</h4>
@@ -52,6 +66,22 @@
                         </div>
                     </div>
                     @endif
+                </div>
+                <div class="col-xl-2 col-lg-4 col-md-6 col-sm-6">
+                    <div class="footer__widget">
+                        <h4 class="footer__widget-title">{{ __('Career Services') }}</h4>
+                        <div class="footer__link">
+                            <ul class="list-wrap">
+                                @foreach ($careerServiceLinks as $careerServiceLink)
+                                    <li>
+                                        <a href="{{ route($careerServiceLink['route']) }}">
+                                            {{ $careerServiceLink['label'] }}
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </div>
                 </div>
                 <div class="col-xl-3 col-lg-4 col-md-6">
                     <div class="footer__widget">

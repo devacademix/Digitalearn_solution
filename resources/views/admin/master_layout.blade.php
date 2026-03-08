@@ -30,7 +30,7 @@
                     <ul class="mr-3 navbar-nav d-flex align-items-center">
                         <li><a href="#" data-toggle="sidebar" class="nav-link nav-link-lg"><i
                                     class="fas fa-bars"></i></a></li>
-                        <li><a href="#" data-toggle="search" class="nav-link nav-link-lg d-none"><i
+                        <li><a href="#" data-toggle="search" class="nav-link nav-link-lg"><i
                                     class="fas fa-search"></i></a></li>
                         @if (Module::isEnabled('Language') && Route::has('set-language'))
                             @if (count(allLanguages()?->where('status', 1)) > 1)

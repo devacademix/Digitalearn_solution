@@ -17,6 +17,7 @@ use Modules\InstructorRequest\app\Models\InstructorRequest;
 use Modules\Location\app\Models\Country;
 use Modules\Order\app\Models\Enrollment;
 use Modules\Order\app\Models\Order;
+use Modules\Subscription\app\Models\UserSubscription;
 
 class User extends Authenticatable {
     use HasApiTokens, HasFactory, Notifiable;
@@ -101,6 +102,9 @@ class User extends Authenticatable {
     }
     function orders(): HasMany {
         return $this->hasMany(Order::class, 'buyer_id', 'id');
+    }
+    function subscriptions(): HasMany {
+        return $this->hasMany(UserSubscription::class, 'user_id', 'id');
     }
     function zoom_credential(): HasOne {
         return $this->hasOne(ZoomCredential::class, 'instructor_id', 'id');

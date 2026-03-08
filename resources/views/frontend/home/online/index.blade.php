@@ -75,4 +75,6 @@
         @include('frontend.home.online.sections.instructor-area-two')
         <!-- instructor-area-two-end -->
     @endif
+
+    @include('frontend.home.shared.subscription-area')
 @endsection

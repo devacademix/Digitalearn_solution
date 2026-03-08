@@ -117,6 +117,62 @@ class HomePageController extends Controller {
         return response()->json($countries);
     }
 
+    public function trainingSessions(): View
+    {
+        $trainingPlans = collect();
+
+        if (class_exists(\Modules\Subscription\app\Models\SubscriptionPlan::class)) {
+            try {
+                $trainingPlans = \Modules\Subscription\app\Models\SubscriptionPlan::with([
+                    'features' => function ($query) {
+                        $query->where('code', 'training_sessions')->where('is_active', 1);
+                    },
+                ])->where('is_active', 1)->orderBy('sort_order')->get();
+            } catch (\Throwable $th) {
+                if (app()->isLocal()) {
+                    info($th->getMessage());
+                }
+            }
+        }
+
+        return view('frontend.pages.training-sessions', compact('trainingPlans'));
+    }
+
+    public function resumeReview(): View
+    {
+        return view('frontend.pages.resume-review');
+    }
+
+    public function linkedinOptimization(): View
+    {
+        return view('frontend.pages.linkedin-optimization');
+    }
+
+    public function jobApplicationSupport(): View
+    {
+        return view('frontend.pages.job-application-support');
+    }
+
+    public function communityAccess(): View
+    {
+        return view('frontend.pages.community-access');
+    }
+
+    public function mockInterviews(): View
+    {
+        return view('frontend.pages.mock-interviews');
+    }
+
+    public function personalizedCareerMentor(): View
+    {
+        return view('frontend.pages.personalized-career-mentor');
+    }
+
+    public function prioritySupport(): View
+    {
+        return view('frontend.pages.priority-support');
+    }
+
     function states(string $id): JsonResponse {
         $states = State::where(['country_id' => $id, 'status' => 1])->get();
         return response()->json($states);

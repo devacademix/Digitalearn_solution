@@ -17,6 +17,8 @@
         <!-- categories-area-end -->
     @endif
 
+    @include('frontend.home.shared.subscription-area')
+
     @if ($sectionSetting?->about_section)
         <!-- about-area -->
         @include('frontend.home.language.sections.about-area')
@@ -57,4 +59,5 @@
         @include('frontend.home.language.sections.newsletter-area')
         <!-- newsletter-area-end -->
     @endif
+
 @endsection

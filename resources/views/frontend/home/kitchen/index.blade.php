@@ -35,6 +35,8 @@
         @include('frontend.home.kitchen.sections.category-area')
         <!-- categories-area-end -->
     @endif
+
+    @include('frontend.home.shared.subscription-area')
     @if ($sectionSetting?->testimonial_section)
         <!-- testimonial-area -->
         @include('frontend.home.kitchen.sections.testimonial-area')
@@ -51,6 +53,7 @@
         @include('frontend.home.kitchen.sections.newsletter-area')
         <!-- newsletter-area-end -->
     @endif
+
 @endsection
 @push('styles')
     <style>

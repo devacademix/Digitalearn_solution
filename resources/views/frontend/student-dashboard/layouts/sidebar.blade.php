@@ -35,6 +35,10 @@
                 <a href="{{ route('student.quiz-attempts') }}">
                     <img src="{{asset('uploads/website-images/quiz.svg')}}">{{ __('My Quiz Attempts') }}</a>
             </li>
+            <li class="{{ Route::is('student.subscription') ? 'active' : '' }}">
+                <a href="{{ route('student.subscription') }}">
+                    <i class="fas fa-layer-group"></i>{{ __('My Subscription') }}</a>
+            </li>
         </ul>
     </nav>
     <div class="dashboard__sidebar-title mt-30 mb-20">

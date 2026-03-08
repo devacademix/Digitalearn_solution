@@ -201,6 +201,7 @@
                                                     <li><a
                                                             href="{{ userAuth()->role == 'instructor' ? route('instructor.courses.index') : route('student.enrolled-courses') }}">{{ __('Courses') }}</a>
                                                     </li>
+                                                    <li><a href="{{ route('student.subscription') }}">{{ __('Subscription') }}</a></li>
                                                     <li><a href=""
                                                             class="text-danger logout-btn">{{ __('Logout') }}</a>
                                                     </li>
@@ -289,6 +290,7 @@
                                     @endphp
                                     <li><a href="{{ route($dashboardRoute) }}">{{ __('Dashboard') }}</a></li>
                                     <li><a href="{{ route($coursesRoute) }}">{{ __('Courses') }}</a></li>
+                                    <li><a href="{{ route('student.subscription') }}">{{ __('Subscription') }}</a></li>
                                 @endauth
                             </ul>
 

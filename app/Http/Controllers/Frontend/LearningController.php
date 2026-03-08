@@ -31,8 +31,9 @@ class LearningController extends Controller {
             'chapters.chapterItems',
             'chapters.chapterItems.lesson',
             'chapters.chapterItems.quiz',
-        ])->withTrashed()->where('slug', $slug)->whereHas('enrollments', fn($q) => $q->where('user_id', $user->id))->first();
-        if(!$course){
+        ])->withTrashed()->where('slug', $slug)->first();
+
+        if (!$course || !hasCourseInPurchased($user, $course)) {
             abort(404);
         }
         Session::put('course_slug', $slug);

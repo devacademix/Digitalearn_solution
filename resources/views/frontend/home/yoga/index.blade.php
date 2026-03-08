@@ -45,6 +45,8 @@
         @include('frontend.home.yoga.sections.category-area')
         <!-- categories-area-end -->
     @endif
+
+    @include('frontend.home.shared.subscription-area')
     @if ($sectionSetting?->testimonial_section)
         <!-- testimonial-area -->
         @include('frontend.home.yoga.sections.testimonial-area')
@@ -65,6 +67,7 @@
         @include('frontend.home.yoga.sections.join-us-two')
         <!-- instructor-area-two-end -->
     @endif
+
 @endsection
 @push('scripts')
     <script>

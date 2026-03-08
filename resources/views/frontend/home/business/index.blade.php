@@ -39,6 +39,8 @@
         <!-- categories-area-end -->
     @endif
 
+    @include('frontend.home.shared.subscription-area')
+
     @if ($sectionSetting?->featured_instructor_section)
         <!-- instructor-area -->
         @include('frontend.home.business.sections.instructor-area')
@@ -82,4 +84,5 @@
         </section>
         <!-- instructor-area-two-end -->
     @endif
+
 @endsection

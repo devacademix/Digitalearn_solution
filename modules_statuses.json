@@ -33,4 +33,5 @@
     "BkashPG": true,
     "CryptoPayment": true,
     "MercadoPagoPG": true
+    ,"Subscription": true
 }
